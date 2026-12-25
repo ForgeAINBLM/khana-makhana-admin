@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<script src="/km.js"></script>
+<title>Khana Makhana admin</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Mukta:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1c1214);--ink:light-dark(#2b1219,#fbeaf0);--mute:light-dark(#735760,#c5a5af);--line:light-dark(#ecdce1,#42292f);--soft:light-dark(#fdf1f5,#2a1b1f);
+--pink:light-dark(#ffbfd3,#6d1f3b);--hot:light-dark(#c21d58,#ff86ae);--onhot:light-dark(#fff,#2b1219);--leaf:light-dark(#0d6b48,#7fd3ab);--onleaf:light-dark(#fff,#0b2a1e);--deep:light-dark(#0f3a2c,#0b2a20);--warn:light-dark(#a33b00,#ffb27a);
+--d:"Baloo 2","Mukta",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Mukta,system-ui,sans-serif;overflow:hidden}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--d);line-height:1.1;font-weight:700}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;min-height:44px}
+input,select,textarea{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}textarea{min-height:84px;resize:vertical}
+input[type=checkbox]{width:22px;min-height:22px;accent-color:var(--leaf)}input[type=color]{padding:4px;width:72px}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.btn{background:var(--leaf);color:var(--onleaf);border-radius:8px;padding:8px 18px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;min-height:44px}
+.btn.alt{background:none;color:var(--leaf);box-shadow:inset 0 0 0 1.5px var(--leaf)}.btn.bad{background:none;color:var(--warn);box-shadow:inset 0 0 0 1.5px var(--warn)}.btn:disabled{opacity:.45;cursor:default}
+.mute{color:var(--mute)}.scroll{overflow-x:auto}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="puff" viewBox="0 0 40 40"><path d="M7 13C9 5 17 2 23 5c8-1 14 6 12 14 3 8-4 16-12 15C14 38 4 33 5 24 2 20 4 15 7 13Z" fill="#fffaf0"/><path d="M35 19c3 8-4 16-12 15C14 38 4 33 5 24c5 7 20 9 30-5Z" fill="#ecdabd"/><path d="M9 16c1-3 3-5 6-6M12 20l1-2M27 9l3 2M31 24c0 2-1 4-3 5" fill="none" stroke="#a8683f" stroke-width="2" stroke-linecap="round"/><path d="M20 15c3 0 5 2 5 5" fill="none" stroke="#dcc49e" stroke-width="2" stroke-linecap="round"/></symbol></svg>
+<style>
+body{display:flex;flex-direction:column}
+#top{background:var(--deep);color:#eaf7f0;display:flex;align-items:center;justify-content:space-between;gap:8px 14px;padding:6px 14px;flex-wrap:wrap}#top b{font:700 21px/1.1 var(--d)}#top div{display:flex;gap:4px;flex-wrap:wrap}#top a,#top button{color:inherit;text-decoration:none;font-weight:600;padding:0 12px;min-height:44px;display:inline-flex;align-items:center;border-radius:8px}#top a:hover,#top button:hover{background:#ffffff1f}
+#in{flex:1;min-height:0;display:grid;place-items:center;padding:20px 16px;overflow:auto}#in form{background:var(--bg);border-radius:18px;padding:0 24px 26px;width:min(420px,100%);display:grid;gap:14px;overflow:hidden}#in svg{display:block;width:calc(100% + 48px);margin:0 -24px;height:150px;background:#ffd98a}#in h1{font-size:32px}#in label{font-weight:600}.err{color:var(--warn);font-weight:600}.err:empty{display:none}
+#work{flex:1;min-height:0;position:relative}#panel{height:100%}#wait{position:absolute;inset:0;background:var(--bg);display:grid;place-content:center;justify-items:center;text-align:center;gap:12px;padding:24px}#wait p{max-width:44ch}
+</style>
+<header id="top"><b>Khana Makhana admin</b><div><a target="_blank" rel="noopener" href="https://khana-makhana-main.vg-strikes.workers.dev">Open the shop</a><a target="_blank" rel="noopener" href="https://khana-makhana-extra.vg-strikes.workers.dev">Partner site</a><button id="out" hidden>Log out</button></div></header>
+<main id="in"><form id="lf"><svg viewBox="500 0 700 290" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<circle cx="985" cy="120" r="150" fill="#ffd9e5" opacity=".55"/>
+<path d="M0 232C250 214 420 246 660 228s380-12 540 4v58H0Z" fill="#17785a"/><path d="M0 256c300-16 560 14 1200-6v40H0Z" fill="#0f5a43"/>
+<g fill="#2f9c6c"><ellipse cx="640" cy="250" rx="86" ry="15"/><ellipse cx="455" cy="270" rx="70" ry="12"/><ellipse cx="1140" cy="262" rx="90" ry="15"/></g><path d="M640 250l60-14 26 10Z" fill="#17785a"/><path d="M1140 262l-70-12-20 10Z" fill="#0f5a43"/>
+<g transform="translate(640 238)"><path d="M0 0C-70 0-92-34-86-52-54-52-20-34 0 0Z" fill="#e8588a"/><path d="M0 0C70 0 92-34 86-52 54-52 20-34 0 0Z" fill="#d43f75"/><path d="M0 0c-46-10-62-56-48-82C-22-70-2-40 0 0Z" fill="#f583aa"/><path d="M0 0c46-10 62-56 48-82C22-70 2-40 0 0Z" fill="#e8588a"/><path d="M0 0c-28-26-28-74 0-100 28 26 28 74 0 100Z" fill="#ffb3cb"/><path d="M0 0c28-26 28-74 0-100Z" fill="#f79abb"/></g>
+<ellipse cx="930" cy="262" rx="170" ry="14" fill="#0b4635"/><g id="heap"></g>
+<path d="M762 150h336c0 66-62 112-168 112s-168-46-168-112Z" fill="#d99a2b"/><path d="M1000 150h98c0 66-62 112-168 112 60-18 78-66 70-112Z" fill="#b97a18"/><path d="M754 142h352v16H754Z" fill="#f0bd55"/><path d="M792 172c8 34 30 58 62 70" fill="none" stroke="#f7d48a" stroke-width="7" stroke-linecap="round"/>
+</svg><h1>Login</h1><div><label for="l-email">Email</label><input id="l-email" type="email" autocomplete="username" required></div><div><label for="l-pass">Password</label><input id="l-pass" type="password" autocomplete="current-password" required></div><p class="err" id="le" role="alert"></p><button class="btn">Login</button></form></main>
+<div id="work" hidden><div id="panel" title="Khana Makhana shop admin"></div><div id="wait" role="status"><p id="wt">Opening the admin panel…</p><a class="btn" id="wl" hidden target="_blank" rel="noopener" href="https://khana-makhana-main.vg-strikes.workers.dev">Open the shop</a></div></div>
+<script>
+{
+const $=i=>document.getElementById(i),SHOP='https://khana-makhana-main.vg-strikes.workers.dev';
+$('heap').innerHTML=[[9,790,132],[8,808,108],[6,838,84],[4,872,62],[2,908,44]].map(([n,x,y],r)=>Array.from({length:n},(_,i)=>`<use href="#puff" x="${x+i*34-20}" y="${y+(i*7+r*5)%9-18}" width="46" height="46" transform="rotate(${(i*67+r*31)%360} ${x+i*34+3} ${y+4})"/>`).join('')).join('');
+const uri=(w,h,b)=>`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${b}</svg>`)}")`;
+const G=(x,y,k,a,b)=>`<g transform="translate(${x} ${y}) rotate(${a}) scale(${k})">${b}</g>`,ring=(n,f)=>Array.from({length:n},(_,i)=>`<g transform="rotate(${i*360/n})">${f(i)}</g>`).join('');
+const petal=(a,b,w,f,k,s=2)=>`<path d="M0 ${-a}C${-w} ${-(a+(b-a)*.35)} ${-w*.8} ${-(a+(b-a)*.75)} 0 ${-b}C${w*.8} ${-(a+(b-a)*.75)} ${w} ${-(a+(b-a)*.35)} 0 ${-a}Z" fill="${f}" stroke="${k}" stroke-width="${s}"/>`;
+const lotus=(c,d,g,k)=>[-78,-52,-26].map(a=>[a,-a].map(z=>`<g transform="rotate(${z})">${petal(0,46,17,Math.abs(a)===52?d:c,k)}<path d="M0-12V-34" stroke="${k}"/></g>`).join('')).join('')+petal(0,50,17,d,k)+`<path d="M0-12V-38M-5-16v-14M5-16v-14" stroke="${k}"/><path d="M-26 3Q0 16 26 3" fill="none" stroke="${g}" stroke-width="5"/>`;
+const fish=(c,d,k)=>`<path d="M44 0 74-24Q66 0 74 24Z" fill="${d}" stroke="${k}" stroke-width="2"/><path d="M52-3 70-16M52 0H69M52 3 70 16" stroke="${k}"/><path d="M-56 0C-36-32 14-32 48 0 14 32-36 32-56 0Z" fill="${c}" stroke="${k}" stroke-width="2.5"/><path d="M-30-20Q-18 0-30 20" fill="none" stroke="${k}" stroke-width="2"/>${[-14,2,18].map((x,i)=>[-1,0,1].map(y=>`<path d="M${x} ${y*12-6}q10 6 0 12" fill="none" stroke="${k}" stroke-width="1.6"/>`).slice(i===2?1:0,i===2?2:3).join('')).join('')}<circle cx="-39" cy="-4" r="5.5" fill="#fff" stroke="${k}" stroke-width="2"/><circle cx="-39" cy="-4" r="2" fill="${k}"/><path d="M-14-25Q2-46 20-21Z" fill="${d}" stroke="${k}" stroke-width="2"/><path d="M-10 25Q0 40 14 23Z" fill="${d}" stroke="${k}" stroke-width="2"/>`;
+const leaf=(g,k)=>`<path d="M0 0C-20-14-20-40 0-54 20-40 20-14 0 0Z" fill="${g}" stroke="${k}" stroke-width="2"/><path d="M0 6V-46M0-14l-10-8M0-14l10-8M0-28l-9-7M0-28l9-7" fill="none" stroke="${k}"/>`;
+const LOOK={
+pond:{n:'Madhubani pond',d:'Fish and lotus in the filled Mithila style, from the ponds where makhana grows.',l:['#fff2cf','#f9c74a','#8c1d18','#b3261e'],k:['#2a1a12','#6b4a0c','#3d100d','#ff9d86'],
+ t:(z)=>{const k=z?'#c9a27a':'#3a1c14',o=z?.5:.62;return uri(340,340,`<g opacity="${o}">${G(92,84,1,12,fish('#e4572e','#f2b632',k))}${G(258,250,1,192,fish('#2f8f6b','#e8588a',k))}${G(252,104,1,0,lotus('#f28bab','#d8315f','#2f8f6b',k))}${G(86,262,1,0,lotus('#f7c948','#e4572e','#2f8f6b',k))}${G(172,186,.8,30,leaf('#2f8f6b',k))}${G(6,186,.8,-28,leaf('#2f8f6b',k))}${G(346,186,.8,-28,leaf('#2f8f6b',k))}${G(170,34,.7,160,leaf('#2f8f6b',k))}${[[160,96],[30,160],[312,176],[178,300],[30,320],[320,30],[214,186],[128,150]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4" fill="#d8315f"/><circle cx="${x}" cy="${y}" r="8.5" fill="none" stroke="${k}" stroke-dasharray="2 3"/>`).join('')}</g>`)}, b:['#b3261e','#f9c74a','#2f8f6b']},};
+const tint=()=>{const t=document.documentElement.dataset.theme,d=t?t==='dark':matchMedia('(prefers-color-scheme:dark)').matches;$('in').style.background=(d?'#2a1a12 ':'#fff2cf ')+LOOK.pond.t(d)};tint();matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>tint());new MutationObserver(()=>tint()).observe(document.documentElement,{attributeFilter:['data-theme']});
+let box=null,timer;
+const say=(t,link)=>{$('wait').hidden=false;$('wt').textContent=t;$('wl').hidden=!link};
+const DOWN='The admin panel didn’t open. Check your internet connection, then reload this page.';
+// The panel is the shop's own page, running live in here. It reads and saves the shop's data directly, so nothing is copied.
+async function open(){$('in').hidden=true;$('work').hidden=$('out').hidden=false;say('Opening the admin panel…');clearTimeout(timer);timer=setTimeout(()=>{if(!$('wait').hidden)say(DOWN,true)},20000);
+ try{const e=await window.claude?.use?.('embed');if(!e?.render)return say(DOWN,true);box=await e.render($('panel'),{server:'Artifacts',tool:'render_artifact',input:{slug:SHOP,input:{panel:'admin'}}});
+ box.onMessage?.(m=>{const k=(m?.data??m)?.km;if(k==='ready'){clearTimeout(timer);$('wait').hidden=true}if(k==='denied'){clearTimeout(timer);$('out').click();$('le').textContent='Please log in again.'}});
+ box.onStatus?.(s=>{if(['blocked','fallback'].includes(s?.status)){clearTimeout(timer);say(DOWN,true)}});if(['blocked','fallback'].includes(box.status))say(DOWN,true)}catch(x){console.warn(x);say(DOWN,true)}}
+$('out').onclick=()=>{km.logout();try{sessionStorage.removeItem('mk-in')}catch{}clearTimeout(timer);try{box?.remove?.()}catch{}box=null;$('panel').textContent='';$('work').hidden=$('out').hidden=true;$('in').hidden=false;$('l-email').focus()};
+$('lf').onsubmit=async e=>{e.preventDefault();const x=await km.login($('l-email').value,$('l-pass').value);$('l-pass').value='';if(x)return $('le').textContent=x;$('le').textContent='';try{sessionStorage.setItem('mk-in','1')}catch{}open()};
+let was=false;try{was=sessionStorage.getItem('mk-in')==='1'}catch{}const pass=location.hash.match(/^#in=([\w.]+)$/)?.[1];if(pass){history.replaceState(null,'','/');km.pass(pass).then(ok=>{if(ok){try{sessionStorage.setItem('mk-in','1')}catch{}open()}else $('le').textContent='Please log in.'})}else if(was)open();
+}
+</script></body></html>
